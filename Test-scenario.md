@@ -97,10 +97,28 @@ This page includes the test scenarios for MQTT JMeter plugin.
 * Change the thread group user number to 50. Run the test and validate 'View Results Tree' and conn/disconn/ping packet etc.
 
 ## Pub scenario 2: TCP connection * QoS1 * String * Add timestamp in payload
+* Restart EMQ server.
+* Click 'Qos Level' dropdown box, select '1'.
+* Select 'String' in 'Message type', and check 'Add timestamp in payload'. 
+* Input any string in text-area. 
+* Open an MQTT client, and subscribe the 'test_topic' topic.
+* Run test script and then make sure the message is delivered to subscriber, and the 'View Results Tree' displays correct result. Also, validate conn/disconn/ping packet num in EMQ admin console.
 
 ## Pub scenario 3: TCP connection * QoS2 * Hex string * Add timestamp in payload
+* Restart EMQ server.
+* Click 'Qos Level' dropdown box, select '2'.
+* Select 'Hex string' in 'Message type', and check 'Add timestamp in payload'. 
+* Input any HEX string in text-area. 
+* Open an MQTT client, and subscribe the 'test_topic' topic.
+* Run test script and then make sure the message is delivered to subscriber, and the 'View Results Tree' displays correct result. Also, validate conn/disconn/ping packet num in EMQ admin console.
 
 ## Pub scenario 4: TCP connection * QoS0 * Hex string * User authentication in non-ui
+* Configure EMQ with user authentication, and then restart EMQ server.
+* Click 'Qos Level' dropdown box, select '0'.
+* Select 'Hex string' in 'Message type', and uncheck 'Add timestamp in payload'. 
+* Input any HEX string in text-area. 
+* Open an MQTT client, and subscribe the 'test_topic' topic.
+* Close JMeter, and run test script in non-ui mode and then make sure the message is delivered to subscriber. Also, validate conn/disconn/ping packet num in EMQ admin console.
 
 ## Pub scenario 5: SSL * QoS1 * String
 
