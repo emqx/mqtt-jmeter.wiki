@@ -175,6 +175,7 @@ This page includes the test scenarios for MQTT JMeter plugin.
 
 ## Sub scenario 2: SSL connection * QoS1 * Payload not include timestamp
 * Configure EMQ with SSL connection, and then restart EMQ server.
+
 ### Prepare sub sampler
 * Open sub sampler in last step, select 'SSL' protocol.
 * Uncheck 'Payload includes timestamp' and 'Debug response'
