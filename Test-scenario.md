@@ -177,4 +177,11 @@ This page includes the test scenarios for MQTT JMeter plugin.
 * Configure EMQ with SSL connection, and then restart EMQ server.
 ### Prepare sub sampler
 * Open sub sampler in last step, select 'SSL' protocol.
+* Uncheck 'Payload includes timestamp' and 'Debug response'
+* Save and run the test script.
+* After starting below pub script, validate the average message latency time will be always 0. Also, validate conn/disconn/ping/pub/sub packet number in EMQ admin console.
+
+### Prepare pub sampler
 * Uncheck 'Add timestamp in payload'.
+* Run test script and then make sure the message is delivered to subscriber, and the 'View Results Tree' displays correct result. Also, validate conn/disconn/ping packet num in EMQ admin console.
+
