@@ -89,16 +89,18 @@ This page includes the test scenarios for MQTT JMeter plugin.
 
 ## Pub scenario 1: TCP connection * QoS0 * Random string with fixed length
 * Create a JMeter test script > add a thread group named 'MQTT Pub Samplers' > add a 'MQTT Pub Samplers'
-* Set the correct server address and port
+* Set the correct server address and port.
 * Select 'Random string with fixed length' in 'Message type', the 1024 in 'Length' means send the server with random 1024 length of string.
-* Open a MQTT client, and subscribe the 'test_topic' topic
-* Run test script and then make sure the message is delivered to subscriber. Also, validate conn/disconn/ping packet num in EMQ admin console.
+* Under thread group 'MQTT Pub Samplers', add a 'View Results Tree', and save test script.
+* Open an MQTT client, and subscribe the 'test_topic' topic.
+* Run test script and then make sure the message is delivered to subscriber, and the 'View Results Tree' displays correct result. Also, validate conn/disconn/ping packet num in EMQ admin console.
+* Change the thread group user number to 50. Run the test and validate 'View Results Tree' and conn/disconn/ping packet etc.
 
 ## Pub scenario 2: TCP connection * QoS1 * String * Add timestamp in payload
 
 ## Pub scenario 3: TCP connection * QoS2 * Hex string * Add timestamp in payload
 
-## Pub scenario 4: TCP connection * QoS0 * Hex string * User authentication
+## Pub scenario 4: TCP connection * QoS0 * Hex string * User authentication in non-ui
 
 ## Pub scenario 5: SSL * QoS1 * String
 
