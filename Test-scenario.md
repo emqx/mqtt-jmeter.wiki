@@ -3,12 +3,12 @@ This page includes the test scenarios for MQTT JMeter plugin.
 # Test execution records
 ## 7th, Feb, 2017
 ### Test environment
-JMeter 3.1
-Mac OS 10.12.2
-EMQ server
-...
+* JMeter 3.1
+* Mac OS 10.12.2
+* EMQ server
+* ...
 ### Bugs found
-...
+* ...
 
 
 # Pre-steps - Install JMeter MQTT plugin
