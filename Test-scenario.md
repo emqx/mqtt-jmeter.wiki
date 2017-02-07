@@ -91,6 +91,7 @@ This page includes the test scenarios for MQTT JMeter plugin.
 * Create a JMeter test script > add a thread group named 'MQTT Pub Samplers' > add a 'MQTT Pub Samplers'
 * Set the correct server address and port.
 * Select 'Random string with fixed length' in 'Message type', the 1024 in 'Length' means send the server with random 1024 length of string.
+* Add a constant timer and set to 1000.
 * Under thread group 'MQTT Pub Samplers', add a 'View Results Tree', and save test script.
 * Open an MQTT client, and subscribe the 'test_topic' topic.
 * Change the thread group loop count to 20.
@@ -169,6 +170,7 @@ This page includes the test scenarios for MQTT JMeter plugin.
 * Select 'Random string with fixed length' in 'Message type', the 1024 in 'Length' means send the server with random 1024 length of string.
 * Check 'Add timestamp in payload'
 * Under thread group 'MQTT Pub Samplers', add a 'View Results Tree', and save test script.
+* Add a constant timer and set to 1000.
 * Change the thread group loop count to 10.
 * Run test script and then make sure the message is delivered to subscriber, and the 'View Results Tree' displays correct result. Also, validate conn/disconn/ping packet num in EMQ admin console.
 * Change the thread group user number to 10. Run the test and validate 'View Results Tree' and conn/disconn/ping/pub packet etc.
@@ -178,11 +180,16 @@ This page includes the test scenarios for MQTT JMeter plugin.
 
 ### Prepare sub sampler
 * Open sub sampler in last step, select 'SSL' protocol.
-* Uncheck 'Payload includes timestamp' and 'Debug response'
+* Uncheck 'Payload includes timestamp' and 'Debug response'.
+* Change QoS to 1.
 * Save and run the test script.
 * After starting below pub script, validate the average message latency time will be always 0. Also, validate conn/disconn/ping/pub/sub packet number in EMQ admin console.
 
 ### Prepare pub sampler
 * Uncheck 'Add timestamp in payload'.
+* Change QoS to 1.
 * Run test script and then make sure the message is delivered to subscriber, and the 'View Results Tree' displays correct result. Also, validate conn/disconn/ping packet num in EMQ admin console.
 
+## Sub scenario 3: SSL connection * QoS1 * Payload not include timestamp
+* Upload the sub sampler in last scenario to xmeter.net, and run it with 2000 vu.
+* Run pub test script and validate conn/disconn/ping packet num in EMQ admin console.
