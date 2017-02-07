@@ -73,7 +73,7 @@ EMQ server
 * Open the last test script, and check 'Dual SSL authentication', follow steps in [Certification files for SSL/TLS connections](https://github.com/emqtt/mqtt-jmeter) section to enable dual SSL configurations.
 * Save the script, and run it, validate conn/disconn/ping packet num in EMQ admin console.
 
-## TCP connection scenario 10: massive TCP connection 
+## TCP connection scenario 10: 100000 TCP connection 
 * Change EMQ configuration back to normal TCP connection, and restart EMQ server.
 * Open JMeter, and create a threadgroup, and rename it to 'MQTT connections', then add a 'MQTT Connection Sampler' under 'MQTT connections'. 
 * In "Server name or IP", input the MQTT server address that installed in pre-steps.  
