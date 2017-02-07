@@ -150,23 +150,31 @@ This page includes the test scenarios for MQTT JMeter plugin.
 
 # Sub sampler
 ## Sub scenario 1: TCP connection * QoS0 * Payload includes timestamp
-### Create a sub sampler 
+* Configure EMQ with TCP connection, and then restart EMQ server.
+### Create and run a sub sampler 
 * Create a JMeter test script > add a thread group named 'MQTT Sub Samplers' > add a 'MQTT Sub Sampler'
 * Under thread group 'MQTT Pub Samplers', add a 'View Results Tree', and save test script.
 * Set the correct server address and port.
 * Check 'Payload includes timestamp'.
 * Check 'Debug response'.
 * Change 'Loop count' for thread group 'MQTT Sub Samplers' to -1.
+* Add a constant timer, and set the timer as 1000 (1 second).
 * Save and run the test script.
 * After starting below pub script, validate the average message latency time is calculated correctly. Also, validate conn/disconn/ping/pub/sub packet number in EMQ admin console.
 
-### Create a pub sampler 
+### Create and run a pub sampler 
 * Create a JMeter test script > add a thread group named 'MQTT Pub Samplers' > add a 'MQTT Pub Samplers'
 * Under thread group 'MQTT Pub Samplers', add a 'View Results Tree', and save test script.
 * Set the correct server address and port.
 * Select 'Random string with fixed length' in 'Message type', the 1024 in 'Length' means send the server with random 1024 length of string.
+* Check 'Add timestamp in payload'
 * Under thread group 'MQTT Pub Samplers', add a 'View Results Tree', and save test script.
 * Change the thread group loop count to 10.
 * Run test script and then make sure the message is delivered to subscriber, and the 'View Results Tree' displays correct result. Also, validate conn/disconn/ping packet num in EMQ admin console.
 * Change the thread group user number to 10. Run the test and validate 'View Results Tree' and conn/disconn/ping/pub packet etc.
 
+## Sub scenario 2: SSL connection * QoS1 * Payload not include timestamp
+* Configure EMQ with SSL connection, and then restart EMQ server.
+### Prepare sub sampler
+* Open sub sampler in last step, select 'SSL' protocol.
+* Uncheck 'Add timestamp in payload'.
